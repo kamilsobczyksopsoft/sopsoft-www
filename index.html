@@ -6,63 +6,175 @@
 <title>Sopsoft - Usługi Informatyczne</title>
 
 <style>
-
-body{
-    margin:0;
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f4f6f8;
-    color:#333;
+/* Definicja kolorów z logo */
+:root {
+    --blue-color: #009ae0;  /* Niebieski SOP */
+    --red-color: #e31b23;   /* Czerwony SOFT */
+    --dark-bg: #111622;     /* Ciemne, eleganckie tło dla kontrastu */
 }
 
-header{
-    background:#0057b8;
-    color:white;
-    padding:60px 20px;
-    text-align:center;
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #333;
 }
 
-header h1{
-    margin:0;
-    font-size:48px;
+header {
+    background: var(--dark-bg);
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
 }
 
-header p{
-    font-size:22px;
+header h1 {
+    margin: 0;
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
-section{
-    max-width:1100px;
-    margin:auto;
-    padding:40px 20px;
+/* Dwukolorowy napis w nagłówku */
+header h1 .sop {
+    color: var(--blue-color);
 }
 
-h2{
-    color:#0057b8;
+header h1 .soft {
+    color: var(--red-color);
 }
 
-.cards{
-    display:flex;
-    flex-wrap:wrap;
-    gap:20px;
+header p {
+    font-size: 22px;
+    margin-top: 10px;
+    color: #a0aec0;
 }
 
-.card{
-    background:white;
-    border-radius:10px;
-    padding:20px;
-    box-shadow:0 2px 10px rgba(0,0,0,.1);
-    flex:1;
-    min-width:280px;
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 50px 20px;
 }
 
-footer{
-    background:#222;
-    color:white;
-    text-align:center;
-    padding:25px;
-    margin-top:40px;
+h2 {
+    color: var(--dark-bg);
+    font-size: 28px;
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
 }
 
+/* Dwukolorowa linia pod nagłówkami sekcji */
+h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-color) 50%, var(--red-color) 50%);
+    border-radius: 2px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    flex: 1;
+    min-width: 280px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Delikatny efekt po najechaniu na kartę */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.1);
+}
+
+/* Naprzemienne kolorowe krawędzie u góry kart usług */
+.card:nth-child(odd) {
+    border-top: 4px solid var(--blue-color);
+}
+
+.card:nth-child(even) {
+    border-top: 4px solid var(--red-color);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--dark-bg);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    padding-left: 30px;
+    position: relative;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+/* Kolorowe ptaszki przy liście "Dlaczego warto" */
+ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--blue-color);
+    font-weight: bold;
+    font-size: 20px;
+}
+
+ul li:nth-child(even)::before {
+    color: var(--red-color);
+}
+
+/* Nowa, profesjonalna stopka dopasowana do logo */
+footer {
+    background: #ffffff;
+    color: #333;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.footer-logo {
+    max-width: 250px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.footer-contact {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--dark-bg);
+    margin-top: 15px;
+}
+
+.footer-email {
+    color: var(--blue-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-email:hover {
+    text-decoration: underline;
+}
+
+.footer-copyright {
+    font-size: 13px;
+    color: #718096;
+    margin-top: 20px;
+}
 </style>
 
 </head>
@@ -70,91 +182,75 @@ footer{
 <body>
 
 <header>
-
-<h1>Sopsoft</h1>
-
-<p>Nowoczesne usługi IT dla firm</p>
-
+    <!-- Zastosowanie dwóch kolorów z logo w tytule -->
+    <h1><span class="sop">SOP</span><span class="soft">SOFT</span></h1>
+    <p>Nowoczesne usługi IT dla firm</p>
 </header>
 
 <section>
-
-<h2>O firmie</h2>
-
-<p>
-
-Pomagamy przedsiębiorstwom projektować, wdrażać i utrzymywać nowoczesne środowiska informatyczne.
-Dostarczamy rozwiązania zwiększające bezpieczeństwo, niezawodność oraz efektywność działania infrastruktury IT.
-
-</p>
-
+    <h2>O firmie</h2>
+    <p style="font-size: 18px; line-height: 1.6;">
+        Pomagamy przedsiębiorstwom projektować, wdrażać i utrzymywać nowoczesne środowiska informatyczne.
+        Dostarczamy rozwiązania zwiększające bezpieczeństwo, niezawodność oraz efektywność działania infrastruktury IT.
+    </p>
 </section>
 
 <section>
+    <h2>Nasze usługi</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Zarządzanie infrastrukturą IT</h3>
+            <p>Administracja serwerami Windows i Linux, sieciami komputerowymi, monitoring oraz utrzymanie środowisk IT.</p>
+        </div>
 
-<h2>Nasze usługi</h2>
+        <div class="card">
+            <h3>Microsoft Azure</h3>
+            <p>Projektowanie i wdrażanie rozwiązań chmurowych, migracje do Azure, kopie zapasowe oraz zarządzanie zasobami.</p>
+        </div>
 
-<div class="cards">
+        <div class="card">
+            <h3>Microsoft 365</h3>
+            <p>Konfiguracja i administracja usługami Exchange Online, Teams, SharePoint, Intune oraz Entra ID.</p>
+        </div>
 
-<div class="card">
-<h3>Zarządzanie infrastrukturą IT</h3>
-<p>Administracja serwerami Windows i Linux, sieciami komputerowymi, monitoring oraz utrzymanie środowisk IT.</p>
-</div>
+        <div class="card">
+            <h3>Cyberbezpieczeństwo</h3>
+            <p>Ochrona środowisk IT, MFA, Microsoft Defender, audyty bezpieczeństwa oraz backup danych.</p>
+        </div>
 
-<div class="card">
-<h3>Microsoft Azure</h3>
-<p>Projektowanie i wdrażanie rozwiązań chmurowych, migracje do Azure, kopie zapasowe oraz zarządzanie zasobami.</p>
-</div>
-
-<div class="card">
-<h3>Microsoft 365</h3>
-<p>Konfiguracja i administracja usługami Exchange Online, Teams, SharePoint, Intune oraz Entra ID.</p>
-</div>
-
-<div class="card">
-<h3>Cyberbezpieczeństwo</h3>
-<p>Ochrona środowisk IT, MFA, Microsoft Defender, audyty bezpieczeństwa oraz backup danych.</p>
-</div>
-
-<div class="card">
-<h3>Wsparcie techniczne</h3>
-<p>Zdalna pomoc użytkownikom, administracja systemami oraz konsultacje informatyczne.</p>
-</div>
-
-</div>
-
+        <div class="card">
+            <h3>Wsparcie techniczne</h3>
+            <p>Zdalna pomoc użytkownikom, administracja systemami oraz konsultacje informatyczne.</p>
+        </div>
+    </div>
 </section>
 
 <section>
-
-<h2>Dlaczego warto?</h2>
-
-<ul>
-
-<li>Doświadczenie w administracji środowisk Microsoft</li>
-
-<li>Nowoczesne rozwiązania chmurowe</li>
-
-<li>Indywidualne podejście do klienta</li>
-
-<li>Profesjonalne wsparcie techniczne</li>
-
-<li>Bezpieczeństwo i niezawodność</li>
-
-</ul>
-
+    <h2>Dlaczego warto?</h2>
+    <ul>
+        <li>Doświadczenie w administracji środowisk Microsoft</li>
+        <li>Nowoczesne rozwiązania chmurowe</li>
+        <li>Indywidualne podejście do klienta</li>
+        <li>Profesjonalne wsparcie techniczne</li>
+        <li>Bezpieczeństwo i niezawodność</li>
+    </ul>
 </section>
 
+<!-- Nowa, dopasowana wizualnie stopka -->
 <footer>
-
-<h3>Sopsoft</h3>
-
-<p>Usługi Informatyczne</p>
-
-<p>kontakt@sopsoft.pl</p>
-
+    <!-- Wyświetlanie przesłanego logo -->
+    <img src="images/logo.png" alt="Sopsoft Usługi Informatyczne" class="footer-logo">
+    
+    <div class="footer-contact">
+        Masz pytania? Napisz do nas:
+        <br>
+        <a href="mailto:kontakt@sopsoft.pl" class="footer-email">kontakt@sopsoft.pl</a>
+    </div>
+    
+    <div class="footer-copyright">
+        &copy; 2026 Sopsoft. Wszelkie prawa zastrzeżone.
+    </div>
 </footer>
 
 </body>
-
 </html>
